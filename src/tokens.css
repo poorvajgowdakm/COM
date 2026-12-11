@@ -1,0 +1,30 @@
+/* Hallmark · Editorial Paper & Ink (custom, Option A from design/DESIGN.md) */
+@theme {
+  --color-paper: #FBF9F5;
+  --color-paper-2: #F3EFE6;
+  --color-paper-3: #EAE4D7;
+  --color-ink: #18181B;
+  --color-ink-2: #3F3F46;
+  --color-muted: #71717A;
+  --color-rule: #E4E0D8;
+  --color-accent: #166534;
+  --color-accent-deep: #14532D;
+  --color-accent-ink: #FFFFFF;
+  --color-accent-2: #1D4ED8;
+  --color-mint: #DCFCE7;
+  --color-focus: #1D4ED8;
+  --color-card: #FFFFFF;
+  --color-edge: #D6D0C4;
+
+  --font-display: "Newsreader", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --radius-card: 12px;
+  --radius-stock: 8px;
+  --radius-input: 8px;
+  --radius-pill: 999px;
+
+  --tracking-display: -0.025em;
+  --display-weight: 600;
+  --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+}

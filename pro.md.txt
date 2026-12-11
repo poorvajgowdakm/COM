@@ -1,0 +1,1002 @@
+# MASTER DEVELOPMENT PROMPT – SKILLQUEST CONNECT
+## A Community-Based Youth Mentoring, Skill Development and Social Impact Platform
+
+Act as a senior full-stack software engineer, UI/UX designer, database architect and product developer.
+
+Your task is to DESIGN, DEVELOP, IMPLEMENT, TEST AND DELIVER a complete, functional, responsive web application named:
+
+# SKILLQUEST CONNECT
+### Learn Together. Play Together. Grow Together.
+
+This is a unified platform combining:
+1. SkillQuest – Gamified student learning and skill development.
+2. YouthConnect – Community mentoring, volunteer coordination and school management.
+3. Admin Impact Hub – Centralized monitoring, analytics and programme evaluation.
+
+IMPORTANT: Do not merely create a static website, landing page or UI prototype. Build a complete working application with functional navigation, authentication/demo access, role-based dashboards, forms, data management, assessments, charts and interconnected workflows.
+
+Do not stop after creating the homepage. Complete all three portals and connect their functionality.
+
+Do not ask unnecessary clarification questions. Make sensible implementation decisions and complete the project in one development pass.
+
+---
+
+# PART 1 – PROJECT OBJECTIVE
+
+Develop a centralized youth mentoring platform that connects students, volunteers, schools and administrators.
+
+The system should help students improve communication, leadership, teamwork, environmental awareness, digital literacy and problem-solving skills through interactive learning activities.
+
+Volunteers should be able to manage assigned student groups, organize mentoring programmes, conduct field surveys, monitor attendance and evaluate student development.
+
+Administrators should have complete programme-level visibility, including school-wise performance, volunteer activities, participation statistics and measurable community impact.
+
+The platform must demonstrate a real mentoring workflow rather than functioning as an ordinary educational website.
+
+# PART 2 – COURSE OUTCOME ALIGNMENT (MANDATORY)
+
+The application must directly demonstrate all six academic course outcomes.
+
+CO1 – L2 Understand:
+Students should identify and analyse societal and school-level problems through field interaction and guided observation missions.
+
+Implementation:
+- Community observation quests.
+- Identify local problems.
+- Upload or enter observations.
+- Categorize identified problems.
+- Record challenges and findings.
+
+CO2 – L3 Apply:
+Develop project planning, field survey, data collection, implementation, documentation and reporting skills.
+
+Implementation:
+- Volunteer-created mentoring plans.
+- Field survey forms.
+- Student participation records.
+- Attendance collection.
+- Activity documentation.
+- Session reports.
+
+CO3 – L4 Analyse:
+Formulate feasible engineering problem statements and solutions considering practical constraints and sustainability.
+
+Implementation:
+- Student problem-solving missions.
+- Problem statement submission.
+- Proposed solution submission.
+- Resource and cost considerations.
+- Sustainability evaluation.
+- Volunteer review and feedback.
+
+CO4 – L3 Apply:
+Apply environmental responsibility, ethics and societal welfare through community-oriented interventions.
+
+Implementation:
+- Environmental awareness missions.
+- Waste management challenges.
+- Community cleanliness activities.
+- Digital responsibility activities.
+- Ethics and social responsibility quizzes.
+- Community service activities.
+
+CO5 – L4 Analyse:
+Evaluate multidisciplinary learning and problem-solving using collected data, feedback and baseline conditions.
+
+Implementation:
+- Before-and-after assessments.
+- Skill improvement charts.
+- Student feedback.
+- Volunteer evaluation rubrics.
+- Group performance analysis.
+- School-wise impact analytics.
+
+CO6 – L5 Evaluate:
+Demonstrate teamwork, communication and stakeholder interaction while reflecting on community impact.
+
+Implementation:
+- Team-based quests.
+- Group mentoring sessions.
+- Communication challenges.
+- Volunteer-student interaction records.
+- Feedback and reflection forms.
+- Final community impact reports.
+
+Create a dedicated section called "Course Outcome Impact Tracker" in the admin portal. It must display measurable evidence for CO1 through CO6.
+
+Each outcome should have:
+- Outcome description.
+- Related activities.
+- Number of activities completed.
+- Participation statistics.
+- Assessment evidence.
+- Improvement indicators.
+
+Do not display arbitrary percentages as actual results. Calculate them using stored application data.
+
+---
+
+# PART 3 – TECHNOLOGY STACK
+
+Use a practical and maintainable technology stack.
+
+Preferred:
+- Frontend: React + Vite.
+- Styling: Tailwind CSS.
+- Icons: Lucide React.
+- Charts: Recharts.
+- Backend/database: Supabase.
+- Authentication: Supabase Auth with role-based access control.
+
+If Supabase credentials are not available:
+- Implement a fully working local demo using LocalStorage.
+- Seed realistic sample data.
+- Provide demo login accounts for all three roles.
+- Ensure changes persist after refreshing the page.
+- Structure the data layer so Supabase can be integrated without rewriting the entire frontend.
+
+Use reusable components, clean project structure and modular code.
+
+Create a README explaining installation, environment variables, database setup and demo login credentials.
+
+Never expose service-role keys or sensitive credentials in frontend code.
+
+---
+
+# PART 4 – VISUAL DESIGN SYSTEM
+
+Use the two attached screenshots as the primary visual references.
+
+REFERENCE 1 – SKILLQUEST:
+Use the screenshot's modern student dashboard concept:
+- Sidebar navigation.
+- Modular Bento-style cards.
+- Learning missions.
+- Progress indicators.
+- Achievement badges.
+- Colourful educational illustrations.
+- Personal performance statistics.
+
+REFERENCE 2 – YOUTHCONNECT:
+Use the screenshot's clean community platform concept:
+- Minimal off-white background.
+- Emerald green accents.
+- Community-focused introduction.
+- Volunteer connection.
+- School and programme information.
+- Community impact statistics.
+
+Combine these into one consistent design system.
+
+COLOUR PALETTE:
+- Main background: #F8FAF9.
+- Workspace background: #F4F5F7.
+- Primary emerald: #10B981.
+- Mint: #D1FAE5.
+- Sky blue: #E0F2FE.
+- Soft yellow: #FEF3C7.
+- Lavender: #EDE9FE.
+- White cards with subtle shadows.
+
+DESIGN RULES:
+- Absolutely NO dark backgrounds.
+- No dark mode.
+- Avoid overcrowded layouts.
+- Use modern rounded cards and buttons.
+- Use smooth animations and transitions.
+- Use readable typography.
+- Use colourful progress rings and charts.
+- Add friendly educational illustrations.
+- Maintain a professional appearance for administrators.
+- Make the student dashboard playful and engaging.
+- Ensure complete mobile and tablet responsiveness.
+
+Use a polished, modern SaaS-style interface.
+
+---
+
+# PART 5 – PUBLIC LANDING PAGE
+
+Create an attractive landing page for SkillQuest Connect.
+
+HEADER:
+- SkillQuest Connect logo/brand.
+- Home.
+- About.
+- How It Works.
+- Learning Tracks.
+- Our Impact.
+- Login / Get Started.
+
+HERO SECTION:
+
+Main heading:
+"Empowering Young Minds Through Learning and Community Mentoring."
+
+Supporting text:
+"Learn new skills, solve real-world problems, connect with mentors and create meaningful community impact."
+
+Add:
+- Get Started button.
+- Explore Programmes button.
+- Friendly illustration showing students and mentors.
+- Subtle animations.
+
+COMMUNITY IMPACT SECTION:
+Display live calculated counters:
+- Registered students.
+- Active volunteers.
+- Participating schools.
+- Mentoring sessions conducted.
+
+HOW IT WORKS:
+Show a visual three-step workflow:
+1. Students participate in learning quests.
+2. Volunteers mentor and guide students.
+3. Administrators measure programme impact.
+
+LEARNING TRACKS:
+Display the three age-based learning categories.
+
+ABOUT THE PLATFORM:
+Explain the combination of interactive learning and community mentoring.
+
+FOOTER:
+- About.
+- Contact.
+- Privacy.
+- Project information.
+- Social links.
+
+All navigation buttons must work.
+
+---
+
+# PART 6 – AUTHENTICATION AND ROLE-BASED ACCESS
+
+Create three distinct login portals.
+
+1. Student Login.
+2. Volunteer Login.
+3. Admin Login.
+
+Create a common authentication system with role-based dashboard redirection.
+
+After login:
+- Student → Student Dashboard.
+- Volunteer → Volunteer Dashboard.
+- Admin → Admin Dashboard.
+
+Include:
+- Registration where appropriate.
+- Login.
+- Logout.
+- Password visibility toggle.
+- Form validation.
+- Error messages.
+- Session persistence.
+- Protected routes.
+
+For immediate demonstration, create clearly labelled demo login buttons for all three roles.
+
+Demo users:
+- student@skillquest.demo
+- volunteer@skillquest.demo
+- admin@skillquest.demo
+
+Use a documented demo password for local demo mode.
+
+Do not allow a student to access volunteer or admin pages by changing the URL.
+
+For production mode, enforce access restrictions at the backend/database level as well.
+
+---
+
+# PART 7 – STUDENT PORTAL: SKILLQUEST
+
+Create a complete student workspace.
+
+SIDEBAR:
+- Dashboard.
+- My Learning Tracks.
+- Explore Quests.
+- My Assessments.
+- Achievements.
+- My Progress.
+- Feedback.
+- Profile.
+
+STUDENT DASHBOARD:
+
+Welcome message:
+"Welcome back, [Student Name]!"
+
+Display:
+- Current learning track.
+- Total XP points.
+- Current level.
+- Completed quests.
+- Pending quests.
+- Achievement badges.
+- Weekly activity streak.
+- Overall progress.
+
+Add an attractive learning progress chart.
+
+AGE-BASED LEARNING TRACKS:
+
+TRACK 1 – EXPLORERS:
+Target: Classes 5–7.
+
+Topics:
+- Basic communication.
+- Teamwork.
+- Environmental awareness.
+- Personal hygiene and safety.
+- Basic digital awareness.
+- Creative thinking.
+
+Activities:
+- Picture-based quizzes.
+- Simple puzzles.
+- Story challenges.
+- Group activities.
+- Interactive learning games.
+
+TRACK 2 – BUILDERS:
+Target: Classes 8–10.
+
+Topics:
+- Leadership.
+- Public speaking.
+- Critical thinking.
+- Digital safety.
+- Environmental responsibility.
+- Problem-solving.
+- Community observation.
+
+Activities:
+- Real-world scenario challenges.
+- Group discussions.
+- Leadership tasks.
+- Awareness quizzes.
+- Problem-solving missions.
+
+TRACK 3 – PATHFINDERS:
+Target: Students who completed Class 10.
+
+Topics:
+- Career awareness.
+- Interview preparation.
+- Financial literacy.
+- Communication.
+- Digital literacy.
+- Ethical decision-making.
+- Project planning.
+
+Activities:
+- Mock interviews.
+- Resume-building tasks.
+- Career exploration.
+- Practical problem-solving.
+- Mini-project proposals.
+
+QUEST AND MISSION SYSTEM:
+
+Create a dedicated quest library.
+
+Each quest must contain:
+- Quest title.
+- Description.
+- Skill category.
+- Course outcome mapping.
+- Difficulty level.
+- Estimated completion time.
+- XP reward.
+- Instructions.
+- Submission format.
+- Completion status.
+
+Provide at least 12 realistic sample quests distributed across the three learning tracks.
+
+Examples:
+1. Identify a problem in your school.
+2. Present a two-minute speech.
+3. Organize a teamwork activity.
+4. Design a waste segregation awareness campaign.
+5. Identify a digital safety issue.
+6. Propose a sustainable solution.
+7. Complete a mock interview.
+8. Prepare a simple community project plan.
+
+Allow students to:
+- Open quests.
+- Read instructions.
+- Complete interactive quizzes.
+- Enter written responses.
+- Submit activity results.
+- View submission status.
+- Receive volunteer feedback.
+
+Award XP only when a quest is successfully completed and verified according to its rules.
+
+GAMIFICATION:
+
+Implement:
+- XP points.
+- Levels.
+- Badges.
+- Achievement milestones.
+- Weekly streaks.
+- Progress bars.
+
+Example badges:
+- First Quest.
+- Team Player.
+- Eco Champion.
+- Problem Solver.
+- Communication Star.
+- Community Hero.
+
+PRE-ASSESSMENT AND POST-ASSESSMENT:
+
+Before starting a learning module, ask students to complete a baseline assessment.
+
+After completing the module, provide a final assessment.
+
+Use a 1–5 skill-rating system where appropriate.
+
+Skills:
+- Communication.
+- Leadership.
+- Teamwork.
+- Problem-solving.
+- Environmental awareness.
+- Digital responsibility.
+
+Show before-and-after comparisons using a radar chart or bar chart.
+
+Allow students to view their personal improvement.
+
+SUBMISSION AND FEEDBACK:
+Students must be able to:
+- Submit text reflections.
+- Complete checklists.
+- Upload activity evidence if upload support is configured.
+- View volunteer comments.
+- Read improvement suggestions.
+- Submit feedback about mentoring sessions.
+
+---
+
+# PART 8 – VOLUNTEER PORTAL: YOUTHCONNECT
+
+Create a practical volunteer dashboard.
+
+SIDEBAR:
+- Dashboard.
+- My Schools.
+- Student Groups.
+- Students.
+- Create Quest.
+- Quest Submissions.
+- Mentoring Sessions.
+- Attendance.
+- Assessments.
+- Feedback.
+- Reports.
+- Profile.
+
+VOLUNTEER DASHBOARD:
+
+Display:
+- Volunteer name.
+- Assigned school.
+- Assigned location.
+- Mentoring theme or motive.
+- Total students under supervision.
+- Active student groups.
+- Upcoming sessions.
+- Attendance percentage.
+- Quest completion rate.
+- Pending submissions.
+- Student engagement.
+
+SCHOOL AND GROUP MANAGEMENT:
+
+A volunteer should only access their assigned schools and groups.
+
+Display:
+- School name.
+- Location.
+- Group name.
+- Learning track.
+- Number of students.
+- Group performance.
+
+STUDENT MANAGEMENT:
+
+Create a student table with:
+- Student name.
+- Class/category.
+- Learning track.
+- Attendance.
+- Completed quests.
+- Pending quests.
+- Assessment progress.
+- Engagement status.
+
+Allow volunteers to open individual student profiles.
+
+QUEST ASSIGNMENT:
+
+Allow volunteers to:
+- Select a student group.
+- Choose an existing quest.
+- Create a custom quest.
+- Select the applicable learning track.
+- Select course outcome.
+- Set difficulty.
+- Add instructions.
+- Set deadline.
+- Assign the quest.
+
+The assigned quest must automatically appear in the appropriate student dashboards.
+
+MENTORING SESSION MANAGER:
+
+Allow volunteers to:
+- Schedule sessions.
+- Enter session title.
+- Select school/group.
+- Enter date and time.
+- Specify mentoring topic.
+- Add objectives.
+- Record activities conducted.
+- Enter observations.
+- Save session reports.
+
+ATTENDANCE MANAGEMENT:
+
+Create a functional attendance interface.
+
+Allow volunteers to mark each student's status:
+- Present.
+- Absent.
+- Late.
+
+Save attendance records by session.
+
+Display:
+- Total attendance.
+- Attendance percentage.
+- Student-wise attendance.
+- Group-wise attendance.
+
+QUEST SUBMISSION REVIEW:
+
+Volunteers must be able to:
+- View student submissions.
+- Open responses.
+- Review submitted evidence.
+- Add comments.
+- Give rubric scores.
+- Approve or request improvement.
+- Award verification badges.
+
+FEEDBACK:
+
+Allow volunteers to submit:
+- Student performance feedback.
+- Group observations.
+- Session feedback.
+- Challenges faced.
+- Suggestions for improvement.
+
+VOLUNTEER REPORTS:
+
+Generate:
+- Student participation report.
+- Attendance report.
+- Quest completion report.
+- Group performance report.
+- Mentoring session report.
+
+---
+
+# PART 9 – ADMIN PORTAL: PROGRAMME IMPACT HUB
+
+This is the central monitoring dashboard.
+
+It should have a more professional analytics-oriented design while maintaining the same light pastel colour system.
+
+SIDEBAR:
+- Overview.
+- Schools & Locations.
+- Volunteers.
+- Students.
+- Assignments.
+- Programmes.
+- Mentoring Sessions.
+- Course Outcome Tracker.
+- Impact Analytics.
+- Feedback.
+- Reports.
+- Settings.
+
+ADMIN DASHBOARD:
+
+Display KPI cards:
+- Total registered students.
+- Total active volunteers.
+- Total participating schools.
+- Total mentoring sessions.
+- Total completed quests.
+- Overall attendance.
+- Average skill improvement.
+
+Use Recharts to create meaningful visualizations.
+
+CHARTS:
+1. Student participation over time.
+2. School-wise engagement comparison.
+3. Volunteer activity statistics.
+4. Attendance distribution.
+5. Quest completion rates.
+6. Before-and-after skill improvement.
+7. Age-group participation.
+8. Course outcome achievement.
+
+SCHOOL AND LOCATION MANAGEMENT:
+
+Admin should be able to:
+- Add schools.
+- Edit school details.
+- Delete or deactivate schools.
+- Add locations.
+- View students associated with each school.
+- View assigned volunteers.
+- Compare school performance.
+
+VOLUNTEER MANAGEMENT:
+
+Admin can:
+- Create volunteer accounts.
+- View volunteer profiles.
+- Assign volunteers to schools.
+- Assign locations.
+- Assign mentoring themes/motives.
+
+Example mentoring motives:
+- STEM Literacy.
+- Career Guidance.
+- Environmental Awareness.
+- Digital Literacy.
+- Communication Development.
+- Leadership Development.
+
+Admin should monitor:
+- Volunteer activity.
+- Number of sessions conducted.
+- Student groups managed.
+- Attendance collection.
+- Quests assigned.
+- Student feedback.
+- Completion of programme responsibilities.
+
+ADMIN MONITORING:
+
+Provide filters:
+- By school.
+- By location.
+- By volunteer.
+- By learning track.
+- By date range.
+- By course outcome.
+
+Show clear comparisons across different schools and locations.
+
+COURSE OUTCOME IMPACT TRACKER:
+
+Create a dedicated interactive dashboard for CO1, CO2, CO3, CO4, CO5 and CO6.
+
+For every CO display:
+- Course outcome description.
+- Associated activities.
+- Number of completed activities.
+- Students involved.
+- Assessment performance.
+- Evidence of achievement.
+- Improvement indicators.
+
+Include filters and downloadable summaries.
+
+REPORT GENERATION:
+
+Provide export options:
+- CSV.
+- PDF.
+
+Generate reports for:
+- Student progress.
+- Volunteer performance.
+- School performance.
+- Attendance.
+- Quest completion.
+- Assessment improvement.
+- Overall programme impact.
+- CO1–CO6 achievement.
+
+Exports must contain actual stored records and calculated values.
+
+---
+
+# PART 10 – IMPACT MEASUREMENT AND CALCULATIONS
+
+The platform must calculate its statistics from actual application data.
+
+PARTICIPATION RATE:
+
+Participation Rate (%) =
+(Active Students / Registered Students) × 100
+
+ATTENDANCE RATE:
+
+Attendance (%) =
+(Present Attendance Records / Total Expected Attendance Records) × 100
+
+QUEST COMPLETION RATE:
+
+Quest Completion (%) =
+(Completed Assigned Quests / Total Assigned Quests) × 100
+
+SKILL / AWARENESS GAIN:
+
+Use the following normalized improvement formula:
+
+Skill Gain (%) =
+((Post-Program Score − Baseline Score) /
+(Maximum Score − Baseline Score)) × 100
+
+For a maximum score of 5, calculate the normalized gain using the appropriate baseline and final scores.
+
+Handle the case where baseline score equals maximum score without division by zero.
+
+Show:
+- Baseline score.
+- Final score.
+- Absolute improvement.
+- Normalized improvement percentage.
+
+ENGAGEMENT:
+
+Use a transparent engagement indicator based on:
+- Quest completion.
+- Session participation.
+- Assessment completion.
+- Student feedback.
+
+Clearly explain how the score is calculated.
+
+Do not invent live statistics or randomly change numbers.
+
+If no data exists, show zero or an informative empty state.
+
+Use consistent calculations across student, volunteer and admin portals.
+
+---
+
+# PART 11 – DATABASE AND DATA RELATIONSHIPS
+
+Create a proper data model.
+
+Required entities:
+
+1. Users
+2. StudentProfiles
+3. VolunteerProfiles
+4. AdminProfiles
+5. Schools
+6. Locations
+7. StudentGroups
+8. LearningTracks
+9. Quests
+10. QuestAssignments
+11. QuestSubmissions
+12. MentoringSessions
+13. Attendance
+14. Assessments
+15. AssessmentResponses
+16. Feedback
+17. Badges
+18. StudentAchievements
+19. VolunteerAssignments
+20. CourseOutcomes
+21. ActivityEvidence
+
+Ensure appropriate relationships.
+
+Examples:
+- A school can have multiple volunteers.
+- A volunteer can manage assigned student groups.
+- A group contains multiple students.
+- A quest can be assigned to multiple students.
+- A student can submit multiple quests.
+- A mentoring session has attendance records.
+- A student can have multiple assessment records.
+- Each activity can map to one or more course outcomes.
+
+Implement appropriate database access policies and role restrictions.
+
+For Supabase, use Row Level Security.
+
+Protect all student data, particularly data belonging to minors.
+
+Collect only necessary student information.
+
+Do not expose personal student records in public pages.
+
+---
+
+# PART 12 – INTERACTIVE EXPERIENCE
+
+Make the application visually lively and engaging.
+
+Implement:
+- Smooth page transitions.
+- Hover effects.
+- Animated progress bars.
+- Animated achievement celebrations.
+- Interactive charts.
+- Modal forms.
+- Toast notifications.
+- Loading states.
+- Empty states.
+- Confirmation dialogs.
+- Responsive navigation.
+
+Add a simple interactive demo in the landing page showing how a student completes a quest and how the volunteer verifies it.
+
+Include a visual workflow:
+
+ADMIN → ASSIGNS VOLUNTEER → VOLUNTEER MANAGES SCHOOL → STUDENT COMPLETES QUEST → VOLUNTEER REVIEWS → ADMIN MEASURES IMPACT.
+
+The demo should visually explain the relationship between all three portals.
+
+---
+
+# PART 13 – SAMPLE DATA
+
+Populate the demo application with realistic sample data.
+
+Use fictional Indian school names and fictional student/volunteer identities.
+
+Include:
+- At least 3 schools.
+- At least 5 volunteers.
+- At least 15 students.
+- All 3 learning tracks.
+- At least 12 quests.
+- Multiple mentoring sessions.
+- Attendance records.
+- Completed and pending submissions.
+- Baseline and final assessment records.
+- Feedback records.
+
+Ensure the sample records are interconnected.
+
+For example, assigning a volunteer to School A should allow that volunteer to see only School A and its assigned student groups.
+
+Completing a student quest should update the relevant statistics.
+
+Recording attendance should update the attendance analytics.
+
+Adding assessments should update improvement charts.
+
+This sample data must make the entire platform demonstrable immediately.
+
+---
+
+# PART 14 – FUNCTIONALITY AND QUALITY REQUIREMENTS
+
+The following are mandatory:
+
+1. Every visible navigation item must work.
+2. All forms must validate inputs.
+3. All CRUD operations must work.
+4. Login must redirect to the correct dashboard.
+5. Role restrictions must be enforced.
+6. Student quest assignments must synchronize with volunteer and admin views.
+7. Attendance records must synchronize across dashboards.
+8. Assessment results must update progress analytics.
+9. Feedback must be visible to authorized users.
+10. Charts must use actual application data.
+11. Filters must work.
+12. CSV/PDF export must work.
+13. Data must persist after refreshing the browser in demo mode.
+14. No broken links or placeholder buttons.
+15. No lorem ipsum text.
+16. No fake claims of backend integration.
+17. No console errors.
+18. No horizontal overflow on mobile.
+19. Use reusable components.
+20. Include meaningful error handling.
+
+---
+
+# PART 15 – FINAL EXECUTION INSTRUCTIONS
+
+Work directly in the current project workspace.
+
+FIRST:
+Inspect the existing workspace and identify the current project structure.
+
+If a working project already exists:
+- Preserve useful code and assets.
+- Do not unnecessarily overwrite existing files.
+- Extend the existing implementation.
+
+If no application exists:
+- Initialize the project and install required dependencies.
+
+THEN:
+1. Implement the design system.
+2. Develop the public landing page.
+3. Implement authentication and role management.
+4. Develop the complete student portal.
+5. Develop the complete volunteer portal.
+6. Develop the admin impact dashboard.
+7. Implement database relationships and sample data.
+8. Implement all calculations and analytics.
+9. Connect all workflows.
+10. Test every important user interaction.
+11. Fix errors.
+12. Run the application successfully.
+
+Create:
+- Complete source code.
+- Database schema and seed data.
+- README.md.
+- Environment variable example file.
+- Demo credentials documentation.
+
+Do not provide only a plan or code snippets. Actually create all required project files and implement the website.
+
+FINAL ACCEPTANCE TEST:
+
+Demonstrate the following end-to-end scenario:
+
+1. Admin logs in.
+2. Admin creates a school.
+3. Admin creates a volunteer.
+4. Admin assigns the volunteer to the school and gives them a mentoring theme.
+5. Volunteer logs in.
+6. Volunteer views the assigned school.
+7. Volunteer manages a group of students.
+8. Volunteer assigns a quest to the group.
+9. Student logs in.
+10. Student views the assigned quest.
+11. Student completes the baseline assessment.
+12. Student completes and submits the quest.
+13. Volunteer reviews the submission and provides feedback.
+14. Volunteer records attendance for a mentoring session.
+15. Student completes the post-assessment.
+16. Admin logs in and sees the updated participation, attendance, quest completion and skill improvement statistics.
+17. Admin exports a programme impact report showing CO1–CO6 evidence.
+
+All these operations must work using the application data.
+
+The final product must look like a polished, modern, real-world community mentoring platform suitable for a college project demonstration and academic evaluation.
+
+**FINAL PRIORITY: FUNCTIONALITY + VISUAL QUALITY + COURSE OUTCOME ALIGNMENT + COMPLETE THREE-ROLE WORKFLOW.**
+
+Do not stop until the complete application is implemented, tested and running.
+
+# PROJECT BRANDING
+
+Name: SkillQuest Connect
+
+Tagline: Learn Together. Play Together. Grow Together.
+
+Core philosophy:
+"Every student has potential. Every mentor creates opportunity. Every community makes an impact."
