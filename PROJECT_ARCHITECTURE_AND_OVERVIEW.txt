@@ -1,0 +1,180 @@
+================================================================================
+SKILLQUEST (skillquest-connect) — PROJECT ARCHITECTURE & OVERVIEW
+================================================================================
+
+1. PROJECT SUMMARY & HIGH-LEVEL FLOW
+--------------------------------------------------------------------------------
+SkillQuest (`skillquest-connect`) is a full-stack learning and mentorship
+portal connecting Students, Volunteers, and Admins across schools and student
+groups.
+
+From a user's perspective:
+- Students log in, view assigned quests/questions, submit answers, and track
+  their XP and submission history.
+- Volunteers and Admins can review student results, monitor progress, and
+  manage portal data.
+
+End-to-end communication:
+- The frontend is a React 19 single-page application (SPA) bundled by Vite.
+- In development (`npm run dev`), `concurrently` runs both Vite (port 5173) and
+  the Express backend (port 3001). Vite proxies `/api/*` requests to
+  `http://127.0.0.1:3001`.
+- In production (`npm run build && npm start`), Express serves the compiled
+  static assets from `dist/` and handles all `/api/*` REST endpoints directly,
+  persisting data in a SQLite database (`data/skillquest.db`) configured with
+  WAL (Write-Ahead Logging) mode.
+
+
+2. PROGRAMMING LANGUAGES & COMPOSITION BREAKDOWN (BY BYTES)
+--------------------------------------------------------------------------------
+Scanned all workspace files excluding `node_modules/`, `.git/`, `dist/`, and
+`data/`. Total scanned code/config/asset size: ~7,543,920 bytes (~7.54 MB).
+
+Note: `.jpg` images (50 files, 5,288,862 bytes / ~70.11%) and `.md`/`.txt`
+documentation files (107 files, 712,186 bytes / ~9.44%) account for static
+assets and docs. Among active source & config files (~1,542,872 bytes):
+
+- JSON (`.json`, 6 files, 740,713 bytes — ~48.0% of source/config):
+  * Where: `package.json`, `package-lock.json`, `skills-lock.json`, `server/state.json`.
+  * Why: Dependency manifests, lockfiles, and legacy state snapshot.
+
+- JavaScript / MJS (`.mjs` + `.js`, 20 files, 494,451 bytes — ~32.0% of source/config):
+  * Where: `server/index.js`, `server/db.js`, `server.js`, `vite.config.js`,
+    `src/data/seedData.js`, `src/utils/calculations.js`.
+  * Why: Express REST API server, SQLite database initialization/queries,
+    Vite/esbuild configuration, and shared seed/calculation utilities.
+
+- HTML (`.html`, 13 files, 151,677 bytes — ~9.8% of source/config):
+  * Where: `index.html` and design/template HTML files.
+  * Why: SPA entry point (`index.html`) and static design references.
+
+- React JSX (`.jsx`, 9 files, 144,441 bytes — ~9.4% of source/config):
+  * Where: `src/App.jsx`, `src/main.jsx`, `src/context/AppContext.jsx`,
+    `src/components/LandingPage.jsx`, `AuthModal.jsx`, `StudentPortal.jsx`,
+    `VolunteerPortal.jsx`, `AdminPortal.jsx`, `PortalLayout.jsx`.
+  * Why: Declarative UI components, routing, ErrorBoundary, and React Context
+    state management.
+
+- CSS (`.css`, 5 files, 6,667 bytes — ~0.4% of source/config):
+  * Where: `src/index.css`, `src/base.css`, `src/tokens.css`.
+  * Why: Tailwind CSS v4 (`@tailwindcss/vite`) integration and design tokens.
+
+- TypeScript/Vue/YAML (`.tsx`, `.vue`, `.yaml`, 4 files, 3,821 bytes — ~0.2%):
+  * Where: Auxiliary design/skill files.
+
+
+3. FRONTEND ARCHITECTURE & HOW IT WORKS
+--------------------------------------------------------------------------------
+Stack (from `package.json`):
+- Framework: React 19 (`react@^19.0.0`, `react-dom@^19.0.0`)
+- Bundler / Dev Server: Vite 6 (`vite@^6.2.0`, `@vitejs/plugin-react@^4.3.4`)
+- Styling: Tailwind CSS v4 (`tailwindcss@^4.0.9`, `@tailwindcss/vite@^4.0.9`)
+- Icons & Charts: `lucide-react@^0.475.0`, `recharts@^2.15.1`
+
+Initialization & Rendering Flow:
+1. `src/main.jsx` mounts `<App />` into `#root` in `index.html`.
+2. `src/App.jsx` wraps `<AppProvider>` inside a top-level `ErrorBoundary` so
+   runtime errors display a recoverable "Return to Login" screen instead of a
+   blank white page.
+3. `AppProvider` (`src/context/AppContext.jsx`) initializes:
+   - Reads `skillquest_session_token` from `localStorage` inside a `try/catch`
+     block (removing any corrupt/legacy keys).
+   - On mount, fetches `GET /api/questions` to load assignment questions from
+     SQLite.
+   - If a `sessionToken` exists, validates it via `GET /api/auth/me` (with
+     `Authorization: Bearer <token>`) and loads the student's submissions via
+     `GET /api/submissions/me`.
+4. `MainRouter` in `src/App.jsx` renders `<LandingPage />` when logged out, or
+   `<StudentPortal />`, `<VolunteerPortal />`, or `<AdminPortal />` based on
+   `currentUser.role`.
+
+
+4. BACKEND & API ENDPOINTS BREAKDOWN
+--------------------------------------------------------------------------------
+The backend is an Express server in `server/index.js` listening on `0.0.0.0:3001`,
+backed by SQLite (`better-sqlite3`) in `server/db.js` (`data/skillquest.db`
+with `PRAGMA journal_mode = WAL` and `PRAGMA busy_timeout = 5000`).
+
+Endpoints:
+1. POST /api/auth/login
+   - Request: `{ email, username, name, password, role }`
+   - Behavior: Looks up user by `email` or `username` in `users`. Auto-registers
+     new students if not found; verifies SHA-256 `password_hash` if existing.
+     Creates a 7-day token in `sessions`.
+   - Response (200 OK): `{ token, user }`
+
+2. POST /api/auth/logout
+   - Request: `Authorization: Bearer <token>`
+   - Behavior: Deletes the token from `sessions`.
+   - Response (200 OK): `{ ok: true }`
+
+3. GET /api/auth/me
+   - Request: `Authorization: Bearer <token>`
+   - Behavior: `requireAuth` middleware joins `sessions` + `users` where
+     `expires_at > datetime('now')`.
+   - Response (200 OK): `{ user }` (or `401 Unauthorized` if invalid/expired)
+
+4. GET /api/questions
+   - Request: None
+   - Behavior: Queries `questions` table ordered by `created_at ASC`.
+   - Response (200 OK): `{ questions: [...] }`
+
+5. POST /api/submissions
+   - Request: `Authorization: Bearer <token>`, `{ questionId, selectedAnswer }`
+   - Behavior: Validates session and question existence; runs a SQLite
+     transaction to upsert into `submissions` (`UNIQUE(user_id, question_id)`)
+     and awards `points` to `users.xp` if newly correct.
+   - Response (201 Created): `{ submission: { id, userId, questionId, ... } }`
+
+6. GET /api/submissions/me
+   - Request: `Authorization: Bearer <token>`
+   - Behavior: Queries `submissions` joined with `questions` for `req.user.id`.
+   - Response (200 OK): `{ submissions: [...] }`
+
+7. GET /api/admin/results
+   - Request: `Authorization: Bearer <token>`
+   - Behavior: Queries all `submissions` joined with `users` and `questions`.
+   - Response (200 OK): `{ results: [...] }`
+
+8. GET /api/bootstrap & GET /api/state
+   - Behavior: Returns lightweight seed metadata (`schools`, `volunteers`,
+     `studentGroups`) and DB `questions` for compatibility.
+
+
+5. PAGE REFRESH PERSISTENCE & USER/SESSION ISOLATION MECHANICS
+--------------------------------------------------------------------------------
+Page Refresh Persistence:
+- Browser storage holds ONLY `skillquest_session_token` in `localStorage`.
+- On page reload, `AppContext.jsx` reads `skillquest_session_token`, calls
+  `GET /api/auth/me` to restore `currentUser`, and calls `GET /api/questions`
+  and `GET /api/submissions/me` to rehydrate the user's exact state from SQLite.
+
+User & Session Isolation:
+- Each browser/laptop receives its own cryptographic `session_token` stored in
+  the `sessions` table, keyed to `user_id`.
+- `submissions` are keyed by `(user_id, question_id)` in SQLite, so one student
+  submitting an assignment never overwrites another student's record.
+- Whole-state `GET /api/state` polling and `PUT /api/state` overwrites have
+  been removed, preventing cross-laptop refreshes, race conditions, and blank
+  screens.
+
+
+6. VERCEL DEPLOYMENT READINESS CHECKLIST
+--------------------------------------------------------------------------------
+Already Ready:
+- `npm run build` (`vite build`) cleanly outputs static assets to `dist/`.
+- React 19 SPA with `ErrorBoundary` and relative `/api/*` fetch calls.
+
+Must Be Added / Changed Before Deploying to Vercel:
+1. Serverless API Functions: Vercel does not run a persistent `node server/index.js`
+   process. Convert the Express routes in `server/index.js` into Vercel
+   serverless functions under `/api/*.js` (or export the Express `app` for a
+   single `/api/index.js` handler).
+2. Cloud Database: Vercel serverless functions have an ephemeral filesystem, so
+   local SQLite (`data/skillquest.db`) will not persist across invocations.
+   Replace `better-sqlite3` in `server/db.js` with a managed cloud database
+   (e.g., Neon Postgres, Supabase, Turso/libSQL, or MongoDB Atlas).
+3. `vercel.json` Rewrites: Add a `vercel.json` file to route `/api/(.*)` to the
+   serverless function(s) and fallback all other routes to `/index.html` for SPA
+   navigation.
+================================================================================

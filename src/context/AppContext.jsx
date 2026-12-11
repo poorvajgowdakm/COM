@@ -1,7 +1,24 @@
 import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 import { INITIAL_DATA, DEMO_USERS } from '../data/seedData';
 
-const AUTH_KEY = 'skillquest_session_v2';
+const TOKEN_KEY = 'skillquest_session_token';
+
+function readStoredToken() {
+  try {
+    // Clean up legacy shared-state key if present
+    localStorage.removeItem('skillquest_session_v2');
+    const raw = localStorage.getItem(TOKEN_KEY);
+    if (!raw || typeof raw !== 'string') return null;
+    return raw.trim() || null;
+  } catch {
+    try {
+      localStorage.removeItem(TOKEN_KEY);
+    } catch {
+      // ignore
+    }
+    return null;
+  }
+}
 
 const AppContext = createContext(null);
 
@@ -11,88 +28,66 @@ export function AppProvider({ children }) {
     users: DEMO_USERS,
     pendingUsers: [],
   }));
-  const hydratedRef = useRef(false);
-  const skipNextSaveRef = useRef(false);
 
-  const [currentUser, setCurrentUser] = useState(() => {
-    try {
-      const saved = localStorage.getItem(AUTH_KEY);
-      return saved ? JSON.parse(saved) : null;
-    } catch {
-      return null;
-    }
-  });
+  const [sessionToken, setSessionToken] = useState(() => readStoredToken());
+  const [currentUser, setCurrentUser] = useState(null);
 
   const [toast, setToast] = useState(null);
 
   useEffect(() => {
     let active = true;
-    const fetchState = async () => {
+    const loadInitial = async () => {
       try {
-        const res = await fetch('/api/state');
-        if (!res.ok) return;
-        const remote = await res.json();
-        if (active && remote) {
-          skipNextSaveRef.current = true;
-          setData({
-            ...INITIAL_DATA,
-            ...remote,
-            schools: remote.schools || INITIAL_DATA.schools,
-            volunteers: remote.volunteers || INITIAL_DATA.volunteers,
-            studentGroups: remote.studentGroups || INITIAL_DATA.studentGroups,
-            students: remote.students || [],
-            quests: remote.quests || INITIAL_DATA.quests,
-            questSubmissions: remote.questSubmissions || [],
-            questAssignments: remote.questAssignments || [],
-            mentoringSessions: remote.mentoringSessions || [],
-            attendance: remote.attendance || [],
-            assessments: remote.assessments || [],
-            feedback: remote.feedback || [],
-            users: remote.users || DEMO_USERS,
-            pendingUsers: remote.pendingUsers || [],
-          });
-          hydratedRef.current = true;
+        const qRes = await fetch('/api/questions');
+        if (qRes.ok && active) {
+          const qData = await qRes.json();
+          if (Array.isArray(qData.questions) && qData.questions.length > 0) {
+            setData((prev) => ({ ...prev, quests: qData.questions }));
+          }
         }
       } catch {
-        // Fallback to local seed state when server is offline
-        hydratedRef.current = true;
+        // Keep seed questions if offline
+      }
+
+      if (!sessionToken) return;
+      try {
+        const meRes = await fetch('/api/auth/me', {
+          headers: { Authorization: `Bearer ${sessionToken}` },
+        });
+        if (!meRes.ok) {
+          try {
+            localStorage.removeItem(TOKEN_KEY);
+          } catch {
+            // ignore
+          }
+          if (active) {
+            setSessionToken(null);
+            setCurrentUser(null);
+          }
+          return;
+        }
+        const meData = await meRes.json();
+        if (active && meData.user) {
+          setCurrentUser(meData.user);
+          const subRes = await fetch('/api/submissions/me', {
+            headers: { Authorization: `Bearer ${sessionToken}` },
+          });
+          if (subRes.ok && active) {
+            const subData = await subRes.json();
+            if (Array.isArray(subData.submissions)) {
+              setData((prev) => ({ ...prev, questSubmissions: subData.submissions }));
+            }
+          }
+        }
+      } catch {
+        // Network error; do not crash
       }
     };
-    fetchState();
-    const interval = setInterval(fetchState, 4000);
+    loadInitial();
     return () => {
       active = false;
-      clearInterval(interval);
     };
-  }, []);
-
-  useEffect(() => {
-    if (!hydratedRef.current) return;
-    if (skipNextSaveRef.current) {
-      skipNextSaveRef.current = false;
-      return;
-    }
-    const timer = setTimeout(() => {
-      fetch('/api/state', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      }).catch(() => {});
-    }, 400);
-    return () => clearTimeout(timer);
-  }, [data]);
-
-  useEffect(() => {
-    try {
-      if (currentUser) {
-        localStorage.setItem(AUTH_KEY, JSON.stringify(currentUser));
-      } else {
-        localStorage.removeItem(AUTH_KEY);
-      }
-    } catch (e) {
-      console.error('Failed to persist auth', e);
-    }
-  }, [currentUser]);
+  }, [sessionToken]);
 
   const showToast = (message, type = 'success') => {
     setToast({ id: Date.now(), message, type });
@@ -238,6 +233,18 @@ export function AppProvider({ children }) {
   };
 
   const logout = () => {
+    if (sessionToken) {
+      fetch('/api/auth/logout', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${sessionToken}` },
+      }).catch(() => {});
+    }
+    try {
+      localStorage.removeItem(TOKEN_KEY);
+    } catch {
+      // ignore
+    }
+    setSessionToken(null);
     setCurrentUser(null);
     showToast('Signed out successfully', 'info');
   };

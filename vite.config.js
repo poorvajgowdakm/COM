@@ -8,8 +8,11 @@ export default defineConfig({
     host: true,
     port: 5173,
     strictPort: true,
+    watch: {
+      ignored: ['**/data/**', '**/server/state.json'],
+    },
     proxy: {
-      '/api': 'http://localhost:3001',
+      '/api': 'http://127.0.0.1:3001',
     },
   },
   preview: {
